@@ -27,3 +27,19 @@ jobs:
           GH_REPO: ${{ github.repository }}
           RELEASE_TAG: ${{ github.event.release.tag_name }}
         run: gh release upload "$RELEASE_TAG" "$RUNNER_TEMP/UNZIP_ME.zip" --clobber
+      - name: Check Modrinth token
+        env:
+          MODRINTH_TOKEN: ${{ secrets.MODRINTH_TOKEN }}
+        run: |
+          if [ -z "$MODRINTH_TOKEN" ]; then
+            echo "::error::The MODRINTH_TOKEN secret is not configured."
+            exit 1
+          fi
+      - name: Publish to Modrinth
+        uses: Kira-NT/mc-publish@v3
+        with:
+          modrinth-id: unobtrusive-totem
+          modrinth-token: ${{ secrets.MODRINTH_TOKEN }}
+          files: ${{ runner.temp }}/§lTransparent Totem§r§8.zip
+          loaders: minecraft
+          game-versions: "26.3"
