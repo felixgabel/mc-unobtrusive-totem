@@ -10,10 +10,12 @@ permissions:
 jobs:
   package:
     runs-on: ubuntu-latest
+
     steps:
       - uses: actions/checkout@v4
         with:
           ref: ${{ github.event.release.tag_name }}
+
       - name: Create nested ZIP
         run: |
           pack='§lTransparent Totem§r§8.zip'
@@ -21,12 +23,7 @@ jobs:
           cd "$RUNNER_TEMP"
           : > .null
           python3 -m zipfile -c UNZIP_ME.zip "$pack" .null
-      - name: Attach ZIP to release
-        env:
-          GH_TOKEN: ${{ github.token }}
-          GH_REPO: ${{ github.repository }}
-          RELEASE_TAG: ${{ github.event.release.tag_name }}
-        run: gh release upload "$RELEASE_TAG" "$RUNNER_TEMP/UNZIP_ME.zip" --clobber
+
       - name: Check Modrinth token
         env:
           MODRINTH_TOKEN: ${{ secrets.MODRINTH_TOKEN }}
@@ -35,11 +32,14 @@ jobs:
             echo "::error::The MODRINTH_TOKEN secret is not configured."
             exit 1
           fi
-      - name: Publish to Modrinth
+
+      - name: Publish to GitHub and Modrinth
         uses: Kira-NT/mc-publish@v3
         with:
+          github-token: ${{ github.token }}
+          github-files: ${{ runner.temp }}/UNZIP_ME.zip
           modrinth-id: unobtrusive-totem
           modrinth-token: ${{ secrets.MODRINTH_TOKEN }}
-          files: ${{ runner.temp }}/§lTransparent Totem§r§8.zip
+          modrinth-files: ${{ runner.temp }}/§lTransparent Totem§r§8.zip
           loaders: minecraft
-          game-versions: "26.3"
+          game-versions: '26.3'
