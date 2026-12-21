@@ -1,0 +1,28 @@
+name: Package resource pack
+
+on:
+  release:
+    types: [published]
+
+permissions:
+  contents: write
+
+jobs:
+  package:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event.release.tag_name }}
+      - name: Create nested ZIP
+        run: |
+          git archive --format=zip --output="$RUNNER_TEMP/§lTransparent Totem§r§8.zip" HEAD:src
+          # Keep the wrapper from being a single-file archive.
+          : > "$RUNNER_TEMP/.null"
+          python3 -m zipfile -c "$RUNNER_TEMP/UNZIP_ME.zip" "$RUNNER_TEMP/§lTransparent Totem§r§8.zip" "$RUNNER_TEMP/.null"
+      - name: Attach ZIP to release
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+          RELEASE_TAG: ${{ github.event.release.tag_name }}
+        run: gh release upload "$RELEASE_TAG" "$RUNNER_TEMP/UNZIP_ME.zip" --clobber
