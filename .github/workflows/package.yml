@@ -18,7 +18,7 @@ jobs:
 
       - name: Create nested ZIP
         run: |
-          pack='§lTransparent Totem§r§8.zip'
+          pack='§lUnobtrusive Totem§r§8.zip'
           git archive --format=zip --output="$RUNNER_TEMP/$pack" HEAD:src
           cd "$RUNNER_TEMP"
           : > .null
@@ -40,6 +40,6 @@ jobs:
           github-files: ${{ runner.temp }}/UNZIP_ME.zip
           modrinth-id: unobtrusive-totem
           modrinth-token: ${{ secrets.MODRINTH_TOKEN }}
-          modrinth-files: ${{ runner.temp }}/§lTransparent Totem§r§8.zip
+          modrinth-files: ${{ runner.temp }}/§lUnobtrusive Totem§r§8.zip
           loaders: minecraft
           game-versions: '26.3'
