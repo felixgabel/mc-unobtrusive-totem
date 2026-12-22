@@ -81,6 +81,7 @@ jobs:
           modrinth-id: ${{ steps.publishing.outputs.modrinth_id }}
           modrinth-token: ${{ secrets.MODRINTH_TOKEN }}
           modrinth-files: ${{ runner.temp }}/${{ steps.publishing.outputs.modrinth_filename }}
+          modrinth-changelog: ""
           loaders: minecraft
           game-versions: '26.3'
 
